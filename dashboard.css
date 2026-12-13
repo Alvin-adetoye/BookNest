@@ -1,0 +1,196 @@
+/* =========================================================
+   DASHBOARD PAGE (dashboard.html)
+   Loaded after style.css. Reuses its theme variables, nav, buttons,
+   .stat cards, .book-card / .book-cover and footer.
+   ========================================================= */
+
+/* ---------- Nav: signed-in avatar ---------- */
+.nav-user {
+  display: flex;
+  align-items: center;
+  margin-left: 6px;
+}
+.avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  transition: border-color 0.15s ease;
+}
+.avatar-btn:hover {
+  border-color: var(--text-muted);
+}
+
+/* ---------- Welcome ---------- */
+.dash-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 56px 0 40px;
+}
+.dash-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.dash-sub {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+.dash-actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+/* ---------- Sections ---------- */
+.dash-section {
+  padding-bottom: 56px;
+}
+.dash-section:last-child {
+  padding-bottom: 88px;
+}
+.dash-section-title {
+  margin-bottom: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.text-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+.text-link:hover {
+  color: var(--text);
+}
+
+/* ---------- Library overview (reuses .stat from style.css) ---------- */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.overview-grid .stat {
+  padding: 18px 20px;
+}
+
+/* ---------- Recently added ---------- */
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* lighter cards: cover panel + text, no outer box */
+.recent-grid .book-card {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.recent-grid .book-cover {
+  aspect-ratio: 3 / 3.6;
+  padding: 36px 0 20px;
+}
+.recent-grid .book-cover img {
+  max-width: 64%;
+}
+.recent-grid .book-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 2px 0;
+}
+.recent-grid .book-category {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.badge-status {
+  height: 22px;
+  font-size: 11.5px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.recent-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-alt);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+.recent-empty[hidden] {
+  display: none;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 960px) {
+  .recent-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .dash-head {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 36px 0 32px;
+  }
+  .dash-actions .btn {
+    flex: 1;
+  }
+
+  .dash-section {
+    padding-bottom: 40px;
+  }
+  .dash-section:last-child {
+    padding-bottom: 64px;
+  }
+
+  .overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .overview-grid .stat {
+    padding: 14px 16px;
+  }
+
+  .recent-grid {
+    gap: 24px 12px;
+  }
+  .recent-grid .book-cover {
+    padding: 32px 0 16px;
+  }
+  .recent-grid .book-cover img {
+    max-width: 72%;
+  }
+}

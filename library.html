@@ -1,0 +1,1454 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Library – Booknest</title>
+    <meta
+      name="description"
+      content="Your personal Booknest library: every book you have saved, in one place."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="library.css" />
+  </head>
+  <body class="page-library">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============ NAVIGATION (same as homepage; links point to index.html) ============ -->
+    <header class="site-header" id="siteHeader">
+      <nav class="nav container" aria-label="Main">
+        <a class="logo" href="index.html" aria-label="Booknest home">
+          <svg
+            class="logo-mark"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 6.5C10.2 5.2 7.6 4.6 4 4.8v12.9c3.6-.2 6.2.4 8 1.7 1.8-1.3 4.4-1.9 8-1.7V4.8c-3.6-.2-6.2.4-8 1.7Z"
+            />
+            <path d="M12 6.5v12.9" />
+          </svg>
+          <span class="logo-text">Booknest</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a class="nav-link" href="index.html#discover">Discover</a></li>
+          <li>
+            <a
+              class="nav-link is-active"
+              href="library.html"
+              aria-current="page"
+              >My Library</a
+            >
+          </li>
+          <li><a class="nav-link" href="index.html#about">About</a></li>
+          <li><a class="nav-link" href="index.html#community">Community</a></li>
+          <li class="nav-mobile-only nav-guest-only">
+            <a
+              class="nav-link"
+              href="#signinModal"
+              data-modal-open="signinModal"
+              >Sign in</a
+            >
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            class="icon-btn"
+            id="searchToggle"
+            type="button"
+            aria-label="Search books"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+
+          <button
+            class="icon-btn theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle dark mode"
+          >
+            <svg
+              class="icon-moon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />
+            </svg>
+            <svg
+              class="icon-sun"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+
+          <!-- Signed-out actions. Hide this group (hidden attribute) when a user is signed in. -->
+          <div class="nav-guest" id="navGuest">
+            <a
+              class="btn btn-outline nav-signin"
+              id="signinBtn"
+              href="#signinModal"
+              data-modal-open="signinModal"
+              >Sign in</a
+            >
+            <a
+              class="btn btn-solid"
+              id="joinBtn"
+              href="#joinModal"
+              data-modal-open="joinModal"
+              >Join Booknest</a
+            >
+          </div>
+
+          <!-- Signed-in actions. Remove the hidden attribute when a user is signed in. -->
+          <div class="nav-user" id="navUser" hidden>
+            <button
+              class="avatar-btn"
+              id="userMenuBtn"
+              type="button"
+              aria-label="Account menu"
+              aria-haspopup="menu"
+              aria-expanded="false"
+            >
+              <span class="avatar-initials" id="userInitials">JS</span>
+            </button>
+          </div>
+
+          <button
+            class="icon-btn menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 8h16M4 16h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ===================================================================
+         STATE 1: LOGGED OUT
+         Show when there is no signed-in user.
+         =================================================================== -->
+      <section
+        class="library-state"
+        id="libraryLoggedOut"
+        aria-labelledby="gateTitle"
+      >
+        <div class="container">
+          <div class="gate">
+            <span class="gate-icon" aria-hidden="true">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 6.5C10.2 5.2 7.6 4.6 4 4.8v12.9c3.6-.2 6.2.4 8 1.7 1.8-1.3 4.4-1.9 8-1.7V4.8c-3.6-.2-6.2.4-8 1.7Z"
+                />
+                <path d="M12 6.5v12.9" />
+              </svg>
+            </span>
+            <h1 class="page-title" id="gateTitle">
+              Your books, all in one place.
+            </h1>
+            <p class="page-sub">
+              Sign in to open your library, or join Booknest to start building
+              one.
+            </p>
+            <div class="gate-actions">
+              <a
+                class="btn btn-solid btn-lg"
+                id="gateJoinBtn"
+                href="#joinModal"
+                data-modal-open="joinModal"
+                >Join Booknest</a
+              >
+              <a
+                class="btn btn-outline btn-lg"
+                id="gateSigninBtn"
+                href="#signinModal"
+                data-modal-open="signinModal"
+                >Sign in</a
+              >
+            </div>
+          </div>
+
+          <!-- Decorative glimpse of a library -->
+          <div class="ghost-grid" aria-hidden="true">
+            <div class="ghost-card">
+              <div class="ghost-cover"></div>
+              <span class="ghost-line"></span
+              ><span class="ghost-line short"></span>
+            </div>
+            <div class="ghost-card">
+              <div class="ghost-cover"></div>
+              <span class="ghost-line"></span
+              ><span class="ghost-line short"></span>
+            </div>
+            <div class="ghost-card">
+              <div class="ghost-cover"></div>
+              <span class="ghost-line"></span
+              ><span class="ghost-line short"></span>
+            </div>
+            <div class="ghost-card">
+              <div class="ghost-cover"></div>
+              <span class="ghost-line"></span
+              ><span class="ghost-line short"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         STATE 2: EMPTY LIBRARY
+         Show when the user is signed in and has no saved books.
+         =================================================================== -->
+      <section
+        class="library-state"
+        id="libraryEmpty"
+        aria-labelledby="emptyTitle"
+        hidden
+      >
+        <div class="container">
+          <header class="page-head">
+            <div>
+              <h1 class="page-title" id="emptyTitle">My Library</h1>
+              <p class="page-sub" id="emptyCount">0 books</p>
+            </div>
+          </header>
+
+          <div class="empty-panel">
+            <div class="shelf" aria-hidden="true">
+              <span class="spine"></span><span class="spine"></span
+              ><span class="spine spine-accent"></span
+              ><span class="spine"></span><span class="spine"></span>
+            </div>
+            <h2 class="empty-title">Start your first shelf</h2>
+            <p class="empty-text">
+              Books you save from Discover will appear here.
+            </p>
+            <a
+              class="btn btn-solid btn-lg"
+              id="emptyDiscoverBtn"
+              href="index.html#discover"
+              >Discover books</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         STATE 3: POPULATED LIBRARY
+         Show when the user is signed in and has saved books.
+         =================================================================== -->
+      <section
+        class="library-state"
+        id="libraryPopulated"
+        aria-labelledby="libraryTitle"
+        hidden
+      >
+        <div class="container">
+          <header class="page-head">
+            <div>
+              <h1 class="page-title" id="libraryTitle">My Library</h1>
+              <p class="page-sub" id="libraryCount">8 books</p>
+            </div>
+            <a
+              class="btn btn-solid"
+              id="addBooksBtn"
+              href="#addBookModal"
+              data-modal-open="addBookModal"
+              >Add books</a
+            >
+          </header>
+
+          <!-- Search + sort -->
+          <div class="library-toolbar">
+            <div class="search-field">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <label class="visually-hidden" for="librarySearch"
+                >Search your library</label
+              >
+              <input
+                id="librarySearch"
+                class="library-search"
+                type="search"
+                placeholder="Search your library"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="sort-field">
+              <label for="librarySort">Sort by</label>
+              <div class="select">
+                <select id="librarySort" name="sort">
+                  <option value="recent" selected>Recently added</option>
+                  <option value="title">Title (A–Z)</option>
+                  <option value="author">Author (A–Z)</option>
+                  <option value="category">Category</option>
+                </select>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category filters -->
+          <div
+            class="filters library-filters"
+            role="group"
+            aria-label="Filter your library by category"
+          >
+            <div class="filter-list" id="libraryFilters">
+              <button
+                class="chip is-active"
+                type="button"
+                data-category="all"
+                aria-pressed="true"
+              >
+                All <span class="chip-count">8</span>
+              </button>
+              <button
+                class="chip"
+                type="button"
+                data-category="fiction"
+                aria-pressed="false"
+              >
+                Fiction <span class="chip-count">2</span>
+              </button>
+              <button
+                class="chip"
+                type="button"
+                data-category="technology"
+                aria-pressed="false"
+              >
+                Technology <span class="chip-count">1</span>
+              </button>
+              <button
+                class="chip"
+                type="button"
+                data-category="business"
+                aria-pressed="false"
+              >
+                Business <span class="chip-count">1</span>
+              </button>
+              <button
+                class="chip"
+                type="button"
+                data-category="science"
+                aria-pressed="false"
+              >
+                Science <span class="chip-count">2</span>
+              </button>
+              <button
+                class="chip"
+                type="button"
+                data-category="biography"
+                aria-pressed="false"
+              >
+                Biography <span class="chip-count">2</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Library grid -->
+          <!-- Book without a cover image: use this inside .book-cover instead of the <img>
+             <div class="cover-placeholder">
+               <span class="cover-placeholder-title">Book title</span>
+               <span class="cover-placeholder-author">Author name</span>
+             </div>
+        -->
+          <div class="book-grid library-grid" id="libraryGrid">
+            <article
+              class="book-card library-card"
+              data-book-id="great-gatsby"
+              data-category="fiction"
+              data-status="finished"
+              data-added="2026-12-08"
+            >
+              <div class="book-cover">
+                <span class="badge badge-status">Finished</span>
+                <button
+                  class="card-more"
+                  type="button"
+                  aria-label="More options for The Great Gatsby"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="5" cy="12" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="19" cy="12" r="1.6" />
+                  </svg>
+                </button>
+                <img
+                  src="https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg"
+                  alt="Cover of The Great Gatsby"
+                  width="200"
+                  height="300"
+                  loading="lazy"
+                />
+              </div>
+              <div class="book-meta">
+                <div class="book-text">
+                  <h3 class="book-title">The Great Gatsby</h3>
+                  <p class="book-author">F. Scott Fitzgerald</p>
+                </div>
+                <span class="book-category">Fiction</span>
+              </div>
+            </article>
+
+            <article
+              class="book-card library-card"
+              data-book-id="clean-code"
+              data-category="technology"
+              data-status="reading"
+              data-added="2026-12-06"
+            >
+              <div class="book-cover">
+                <span class="badge badge-status">Reading</span>
+                <button
+                  class="card-more"
+                  type="button"
+                  aria-label="More options for Clean Code"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="5" cy="12" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="19" cy="12" r="1.6" />
+                  </svg>
+                </button>
+                <img
+                  src="https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"
+                  alt="Cover of Clean Code"
+                  width="200"
+                  height="300"
+                  loading="lazy"
+                />
+              </div>
+              <div class="book-meta">
+                <div class="book-text">
+                  <h3 class="book-title">Clean Code</h3>
+                  <p class="book-author">Robert C. Martin</p>
+                </div>
+                <span class="book-category">Technology</span>
+              </div>
+            </article>
+
+            <article
+              class="book-card library-card"
+              data-book-id="atomic-habits"
+              data-category="business"
+              data-status="reading"
+              data-added="2026-12-03"
+            >
+              <div class="book-cover">
+                <span class="badge badge-status">Reading</span>
+                <button
+                  class="card-more"
+                  type="button"
+                  aria-label="More options for Atomic Habits"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="5" cy="12" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="19" cy="12" r="1.6" />
+                  </svg>
+                </button>
+                <img
+                  src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"
+                  alt="Cover of Atomic Habits"
+                  width="200"
+                  height="300"
+                  loading="lazy"
+                />
+              </div>
+              <div class="book-meta">
+                <div class="book-text">
+                  <h3 class="book-title">Atomic Habits</h3>
+                  <p class="book-author">James Clear</p>
+                </div>
+                <span class="book-category">Business</span>
+              </div>
+            </article>
+
+            <article
+              class="book-card library-card"
+              data-book-id="brief-history-of-time"
+              data-category="science"
+              data-status="to-read"
+              data-added="2026-11-28"
+            >
+              <div class="book-cover">
+                <span class="badge badge-status">To read</span>
+                <button
+                  class="card-more"
+                  type="button"
+                  aria-label="More options for A Brief History of Time"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="5" cy="12" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="19" cy="12" r="1.6" />
+                  </svg>
+                </button>
+                <img
+                  src="https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg"
+                  alt="Cover of A Brief History of Time"
+                  width="200"
+                  height="300"
+                  loading="lazy"
+                />
+              </div>
+              <div class="book-meta">
+                <div class="book-text">
+                  <h3 class="book-title">A Brief History of Time</h3>
+                  <p class="book-author">Stephen Hawking</p>
+                </div>
+                <span class="book-category">Science</span>
+              </div>
+            </article>
+
+            <article
+              class="book-card library-card"
+              data-book-id="educated"
+              data-category="biography"
+              data-status="finished"
+              data-added="2026-11-20"
+            >
+              <div class="book-cover">
+                <span class="badge badge-status">Finished</span>
+                <button
+                  class="card-more"
+                  type="button"
+                  aria-label="More options for Educated"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="5" cy="12" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="19" cy="12" r="1.6" />
+                  </svg>
+                </button>
+                <img
+                  src="https://covers.openlibrary.org/b/isbn/9780399590504-L.jpg"
+                  alt="Cover of Educated"
+                  width="200"
+                  height="300"
+                  loading="lazy"
+                />
+              </div>
+              <div class="book-meta">
+                <div class="book-text">
+                  <h3 class="book-title">Educated</h3>
+                  <p class="book-author">Tara Westover</p>
+                </div>
+                <span class="book-category">Biography</span>
+              </div>
+            </article>
+
+            <article
+              class="book-card library-card"
+              data-book-id="sapiens"
+              data-category="science"
+              data-status="to-read"
+              data-added="2026-11-15"
+            >
+              <div class="book-cover">
+                <span class="badge badge-status">To read</span>
+                <button
+                  class="card-more"
+                  type="button"
+                  aria-label="More options for Sapiens"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="5" cy="12" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="19" cy="12" r="1.6" />
+                  </svg>
+                </button>
+                <img
+                  src="https://covers.openlibrary.org/b/isbn/9780062316110-L.jpg"
+                  alt="Cover of Sapiens"
+                  width="200"
+                  height="300"
+                  loading="lazy"
+                />
+              </div>
+              <div class="book-meta">
+                <div class="book-text">
+                  <h3 class="book-title">Sapiens</h3>
+                  <p class="book-author">Yuval Noah Harari</p>
+                </div>
+                <span class="book-category">Science</span>
+              </div>
+            </article>
+
+            <article
+              class="book-card library-card"
+              data-book-id="nineteen-eighty-four"
+              data-category="fiction"
+              data-status="finished"
+              data-added="2026-11-02"
+            >
+              <div class="book-cover">
+                <span class="badge badge-status">Finished</span>
+                <button
+                  class="card-more"
+                  type="button"
+                  aria-label="More options for 1984"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="5" cy="12" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="19" cy="12" r="1.6" />
+                  </svg>
+                </button>
+                <img
+                  src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+                  alt="Cover of 1984"
+                  width="200"
+                  height="300"
+                  loading="lazy"
+                />
+              </div>
+              <div class="book-meta">
+                <div class="book-text">
+                  <h3 class="book-title">1984</h3>
+                  <p class="book-author">George Orwell</p>
+                </div>
+                <span class="book-category">Fiction</span>
+              </div>
+            </article>
+
+            <article
+              class="book-card library-card"
+              data-book-id="steve-jobs"
+              data-category="biography"
+              data-status="to-read"
+              data-added="2026-10-24"
+            >
+              <div class="book-cover">
+                <span class="badge badge-status">To read</span>
+                <button
+                  class="card-more"
+                  type="button"
+                  aria-label="More options for Steve Jobs"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="5" cy="12" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="19" cy="12" r="1.6" />
+                  </svg>
+                </button>
+                <img
+                  src="https://covers.openlibrary.org/b/isbn/9781451648539-L.jpg"
+                  alt="Cover of Steve Jobs"
+                  width="200"
+                  height="300"
+                  loading="lazy"
+                />
+              </div>
+              <div class="book-meta">
+                <div class="book-text">
+                  <h3 class="book-title">Steve Jobs</h3>
+                  <p class="book-author">Walter Isaacson</p>
+                </div>
+                <span class="book-category">Biography</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Shown by JS when search or filters match nothing -->
+          <p class="empty-state" id="libraryNoResults" hidden>
+            No books match your search. Try a different title, author or
+            category.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="logo" href="index.html" aria-label="Booknest home">
+          <svg
+            class="logo-mark"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 6.5C10.2 5.2 7.6 4.6 4 4.8v12.9c3.6-.2 6.2.4 8 1.7 1.8-1.3 4.4-1.9 8-1.7V4.8c-3.6-.2-6.2.4-8 1.7Z"
+            />
+            <path d="M12 6.5v12.9" />
+          </svg>
+          <span class="logo-text">Booknest</span>
+        </a>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html#about">About</a>
+          <a href="index.html#discover">Discover</a>
+          <a href="index.html#community">Community</a>
+          <a href="#privacy">Privacy Policy</a>
+        </nav>
+
+        <p class="copyright">&copy; 2026 Booknest. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- ============ DESIGN PREVIEW SWITCHER (temporary) ============
+       CSS-only control so you can review all three states without JavaScript.
+       When your JS controls the state, delete this block and the
+       "DESIGN PREVIEW ONLY" section at the end of style.css.
+       ================================================================ -->
+    <div
+      class="preview-bar"
+      role="radiogroup"
+      aria-label="Design preview: library state"
+    >
+      <span class="preview-label">Preview</span>
+      <input
+        class="visually-hidden"
+        type="radio"
+        name="previewState"
+        id="pv-out"
+        checked
+      />
+      <label for="pv-out">Logged out</label>
+      <input
+        class="visually-hidden"
+        type="radio"
+        name="previewState"
+        id="pv-empty"
+      />
+      <label for="pv-empty">Empty</label>
+      <input
+        class="visually-hidden"
+        type="radio"
+        name="previewState"
+        id="pv-pop"
+      />
+      <label for="pv-pop">Populated</label>
+    </div>
+
+    <!-- ============ AUTH + SEARCH MODALS (same structure as homepage) ============ -->
+    <!-- Target for the close buttons. Lets the modals close without JavaScript (design stage). -->
+    <span id="modalsClosed" hidden></span>
+
+    <!-- ============ AUTH MODALS ============
+       Design stage: the opener links use href="#signinModal" / "#joinModal" and CSS :target
+       shows the matching modal, so you can review and switch between them without JavaScript.
+       With JavaScript: call event.preventDefault() on [data-modal-open] clicks, then use
+       dialog.showModal() / dialog.close(). The data-* hooks and IDs below are ready for that. -->
+
+    <!-- ---------- Sign in ---------- -->
+    <dialog
+      class="modal auth-modal"
+      id="signinModal"
+      aria-labelledby="signinTitle"
+    >
+      <div class="modal-card">
+        <a
+          class="icon-btn modal-close"
+          id="signinClose"
+          href="#modalsClosed"
+          data-modal-close
+          aria-label="Close"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </a>
+
+        <div class="auth-head">
+          <span class="auth-mark" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 6.5C10.2 5.2 7.6 4.6 4 4.8v12.9c3.6-.2 6.2.4 8 1.7 1.8-1.3 4.4-1.9 8-1.7V4.8c-3.6-.2-6.2.4-8 1.7Z"
+              />
+              <path d="M12 6.5v12.9" />
+            </svg>
+          </span>
+          <h2 class="modal-title" id="signinTitle">Welcome back</h2>
+          <p class="modal-sub">
+            Sign in to pick up where you left off in your library.
+          </p>
+        </div>
+
+        <form class="form" id="signinForm" novalidate>
+          <p class="form-error" id="signinFormError" role="alert" hidden></p>
+
+          <div class="field">
+            <label for="signinEmail">Email address</label>
+            <input
+              id="signinEmail"
+              name="email"
+              type="email"
+              placeholder="you@email.com"
+              autocomplete="email"
+            />
+            <p class="field-error" id="signinEmailError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="signinPassword">Password</label>
+            <div class="password-field">
+              <input
+                id="signinPassword"
+                name="password"
+                type="password"
+                placeholder="Your password"
+                autocomplete="current-password"
+              />
+              <button
+                class="password-toggle"
+                id="signinPasswordToggle"
+                type="button"
+                aria-label="Show password"
+                aria-pressed="false"
+                aria-controls="signinPassword"
+              >
+                <svg
+                  class="icon-eye"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg
+                  class="icon-eye-off"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 3l18 18" />
+                  <path
+                    d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7c1.8 0 3.4-.5 4.8-1.2"
+                  />
+                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                </svg>
+              </button>
+            </div>
+            <p class="field-error" id="signinPasswordError" hidden></p>
+          </div>
+
+          <button
+            class="btn btn-solid btn-lg btn-block"
+            id="signinSubmit"
+            type="submit"
+          >
+            Sign in
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          New to Booknest?
+          <a
+            class="auth-switch-link"
+            id="switchToJoin"
+            href="#joinModal"
+            data-modal-open="joinModal"
+            >Join Booknest</a
+          >
+        </p>
+      </div>
+    </dialog>
+
+    <!-- ---------- Join Booknest ---------- -->
+    <dialog class="modal auth-modal" id="joinModal" aria-labelledby="joinTitle">
+      <div class="modal-card">
+        <a
+          class="icon-btn modal-close"
+          id="joinClose"
+          href="#modalsClosed"
+          data-modal-close
+          aria-label="Close"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </a>
+
+        <div class="auth-head">
+          <span class="auth-mark" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 6.5C10.2 5.2 7.6 4.6 4 4.8v12.9c3.6-.2 6.2.4 8 1.7 1.8-1.3 4.4-1.9 8-1.7V4.8c-3.6-.2-6.2.4-8 1.7Z"
+              />
+              <path d="M12 6.5v12.9" />
+            </svg>
+          </span>
+          <h2 class="modal-title" id="joinTitle">Welcome to Booknest</h2>
+          <p class="modal-sub">
+            Create a free account to discover books and build your personal
+            library.
+          </p>
+        </div>
+
+        <form class="form" id="joinForm" novalidate>
+          <p class="form-error" id="joinFormError" role="alert" hidden></p>
+
+          <div class="field">
+            <label for="joinFullName">Full name</label>
+            <input
+              id="joinFullName"
+              name="fullName"
+              type="text"
+              placeholder="Jane Smith"
+              autocomplete="name"
+            />
+            <p class="field-error" id="joinFullNameError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="joinEmail">Email address</label>
+            <input
+              id="joinEmail"
+              name="email"
+              type="email"
+              placeholder="you@email.com"
+              autocomplete="email"
+            />
+            <p class="field-error" id="joinEmailError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="joinPassword">Password</label>
+            <div class="password-field">
+              <input
+                id="joinPassword"
+                name="password"
+                type="password"
+                placeholder="At least 8 characters"
+                autocomplete="new-password"
+              />
+              <button
+                class="password-toggle"
+                id="joinPasswordToggle"
+                type="button"
+                aria-label="Show password"
+                aria-pressed="false"
+                aria-controls="joinPassword"
+              >
+                <svg
+                  class="icon-eye"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg
+                  class="icon-eye-off"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 3l18 18" />
+                  <path
+                    d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7c1.8 0 3.4-.5 4.8-1.2"
+                  />
+                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                </svg>
+              </button>
+            </div>
+            <p class="field-error" id="joinPasswordError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="joinConfirmPassword">Confirm password</label>
+            <div class="password-field">
+              <input
+                id="joinConfirmPassword"
+                name="confirmPassword"
+                type="password"
+                placeholder="Repeat your password"
+                autocomplete="new-password"
+              />
+              <button
+                class="password-toggle"
+                id="joinConfirmPasswordToggle"
+                type="button"
+                aria-label="Show password"
+                aria-pressed="false"
+                aria-controls="joinConfirmPassword"
+              >
+                <svg
+                  class="icon-eye"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg
+                  class="icon-eye-off"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 3l18 18" />
+                  <path
+                    d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7c1.8 0 3.4-.5 4.8-1.2"
+                  />
+                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                </svg>
+              </button>
+            </div>
+            <p class="field-error" id="joinConfirmPasswordError" hidden></p>
+          </div>
+
+          <button
+            class="btn btn-solid btn-lg btn-block"
+            id="joinSubmit"
+            type="submit"
+          >
+            Create account
+          </button>
+          <p class="form-note">
+            By creating an account you agree to our
+            <a href="#privacy">Privacy Policy</a> and Terms of Service.
+          </p>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account?
+          <a
+            class="auth-switch-link"
+            id="switchToSignin"
+            href="#signinModal"
+            data-modal-open="signinModal"
+            >Sign in</a
+          >
+        </p>
+      </div>
+    </dialog>
+
+    <!-- ---------- Add a book ---------- -->
+    <dialog
+      class="modal auth-modal"
+      id="addBookModal"
+      aria-labelledby="addBookTitleHeading"
+    >
+      <div class="modal-card">
+        <a
+          class="icon-btn modal-close"
+          id="addBookClose"
+          href="#modalsClosed"
+          data-modal-close
+          aria-label="Close"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </a>
+
+        <div class="auth-head">
+          <span class="auth-mark" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v13H6.5A2.5 2.5 0 0 0 4 18.5"
+              />
+              <path d="M4 18.5A2.5 2.5 0 0 0 6.5 21H20v-5" />
+              <path d="M12 7v5M9.5 9.5h5" />
+            </svg>
+          </span>
+          <h2 class="modal-title" id="addBookTitleHeading">Add a book</h2>
+          <p class="modal-sub">
+            Add a book to your library by filling in the details below.
+          </p>
+        </div>
+
+        <form class="form" id="addBookForm" novalidate>
+          <p class="form-error" id="addBookFormError" role="alert" hidden></p>
+
+          <div class="field">
+            <label for="addBookTitle">Book title</label>
+            <input
+              id="addBookTitle"
+              name="title"
+              type="text"
+              placeholder="e.g. The Great Gatsby"
+              autocomplete="off"
+              required
+            />
+            <p class="field-error" id="addBookTitleError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="addBookAuthor">Author</label>
+            <input
+              id="addBookAuthor"
+              name="author"
+              type="text"
+              placeholder="e.g. F. Scott Fitzgerald"
+              autocomplete="off"
+              required
+            />
+            <p class="field-error" id="addBookAuthorError" hidden></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="addBookCategory">Category</label>
+              <div class="select">
+                <select id="addBookCategory" name="category" required>
+                  <option value="" selected disabled>Select</option>
+                  <option value="fiction">Fiction</option>
+                  <option value="technology">Technology</option>
+                  <option value="business">Business</option>
+                  <option value="science">Science</option>
+                  <option value="biography">Biography</option>
+                </select>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+              <p class="field-error" id="addBookCategoryError" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="addBookYear">Publication year</label>
+              <input
+                id="addBookYear"
+                name="year"
+                type="number"
+                inputmode="numeric"
+                min="1000"
+                step="1"
+                placeholder="e.g. 1925"
+                required
+              />
+              <p class="field-error" id="addBookYearError" hidden></p>
+            </div>
+          </div>
+
+          <fieldset class="field status-field" id="addBookStatus">
+            <legend>Reading status</legend>
+            <div class="status-options">
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="status"
+                id="addBookStatusToRead"
+                value="to-read"
+                checked
+              />
+              <label for="addBookStatusToRead">To read</label>
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="status"
+                id="addBookStatusReading"
+                value="reading"
+              />
+              <label for="addBookStatusReading">Reading</label>
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="status"
+                id="addBookStatusFinished"
+                value="finished"
+              />
+              <label for="addBookStatusFinished">Finished</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="addBookCoverUrl"
+              >Cover image URL
+              <span class="label-optional">(optional)</span></label
+            >
+            <input
+              id="addBookCoverUrl"
+              name="coverUrl"
+              type="url"
+              inputmode="url"
+              placeholder="https://example.com/cover.jpg"
+              autocomplete="off"
+            />
+            <p class="field-hint">Leave empty to use a placeholder cover.</p>
+            <p class="field-error" id="addBookCoverUrlError" hidden></p>
+          </div>
+
+          <button
+            class="btn btn-solid btn-lg btn-block"
+            id="addBookSubmit"
+            type="submit"
+          >
+            Add book
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog
+      class="modal modal-search"
+      id="searchModal"
+      aria-label="Search books"
+    >
+      <div class="modal-card">
+        <label class="visually-hidden" for="searchInput"
+          >Search books, authors or categories</label
+        >
+        <input
+          class="search-input"
+          id="searchInput"
+          type="search"
+          placeholder="Search books, authors or categories"
+        />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </dialog>
+
+    <!-- Your JavaScript goes here -->
+    <script src="library.js" defer></script>
+  </body>
+</html>
