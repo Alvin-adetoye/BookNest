@@ -147,6 +147,13 @@
   color: var(--text-muted);
 }
 
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
 /* a small, empty bookshelf; one spine carries the accent */
 .shelf {
   display: flex;
@@ -382,6 +389,13 @@
     margin-bottom: 56px;
   }
 
+  .empty-actions {
+    width: 100%;
+  }
+  .empty-actions .btn {
+    flex: 1;
+  }
+
   .library-toolbar {
     flex-direction: column;
     align-items: stretch;
@@ -541,7 +555,7 @@
    decides which state to show (use the hidden attribute on
    #libraryLoggedOut, #libraryEmpty, #libraryPopulated, #navGuest, #navUser).
    ========================================================= */
-.library-state {
+/* .library-state {
   display: none;
 }
 .nav-user {
@@ -612,4 +626,4 @@ body:has(#pv-pop:checked) .nav-guest-only {
   .preview-bar label {
     padding: 6px 10px;
   }
-}
+} */

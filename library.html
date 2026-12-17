@@ -195,6 +195,7 @@
         class="library-state"
         id="libraryLoggedOut"
         aria-labelledby="gateTitle"
+        hidden
       >
         <div class="container">
           <div class="gate">
@@ -274,7 +275,7 @@
         class="library-state"
         id="libraryEmpty"
         aria-labelledby="emptyTitle"
-        hidden
+        
       >
         <div class="container">
           <header class="page-head">
@@ -294,12 +295,21 @@
             <p class="empty-text">
               Books you save from Discover will appear here.
             </p>
-            <a
-              class="btn btn-solid btn-lg"
-              id="emptyDiscoverBtn"
-              href="index.html#discover"
-              >Discover books</a
-            >
+            <div class="empty-actions">
+              <a
+                class="btn btn-solid btn-lg"
+                id="emptyAddBookBtn"
+                href="#addBookModal"
+                data-modal-open="addBookModal"
+                >Add your first book</a
+              >
+              <a
+                class="btn btn-outline btn-lg"
+                id="emptyDiscoverBtn"
+                href="index.html#discover"
+                >Discover books</a
+              >
+            </div>
           </div>
         </div>
       </section>
@@ -450,7 +460,7 @@
              </div>
         -->
           <div class="book-grid library-grid" id="libraryGrid">
-            <article
+            <!-- <article
               class="book-card library-card"
               data-book-id="great-gatsby"
               data-category="fiction"
@@ -792,7 +802,7 @@
                 </div>
                 <span class="book-category">Biography</span>
               </div>
-            </article>
+            </article> -->
           </div>
 
           <!-- Shown by JS when search or filters match nothing -->
@@ -844,35 +854,7 @@
        When your JS controls the state, delete this block and the
        "DESIGN PREVIEW ONLY" section at the end of style.css.
        ================================================================ -->
-    <div
-      class="preview-bar"
-      role="radiogroup"
-      aria-label="Design preview: library state"
-    >
-      <span class="preview-label">Preview</span>
-      <input
-        class="visually-hidden"
-        type="radio"
-        name="previewState"
-        id="pv-out"
-        checked
-      />
-      <label for="pv-out">Logged out</label>
-      <input
-        class="visually-hidden"
-        type="radio"
-        name="previewState"
-        id="pv-empty"
-      />
-      <label for="pv-empty">Empty</label>
-      <input
-        class="visually-hidden"
-        type="radio"
-        name="previewState"
-        id="pv-pop"
-      />
-      <label for="pv-pop">Populated</label>
-    </div>
+   
 
     <!-- ============ AUTH + SEARCH MODALS (same structure as homepage) ============ -->
     <!-- Target for the close buttons. Lets the modals close without JavaScript (design stage). -->
